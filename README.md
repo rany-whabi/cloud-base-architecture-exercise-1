@@ -35,8 +35,9 @@ frontend/
   style.css            Styling
   app.js               API calls, chat history, timing chart (Chart.js)
 screenshots/
-  lambda-test.png      Lambda console test response
-  amplify-chat.png     Chatbot on Amplify, with history and timing chart
+  lambda-test.png         Lambda console test response
+  chat-with-history.png   Chatbot on Amplify, with history and timing chart
+  response-time.png       Response time chart and averages (close-up)
 ```
 
 ## Lambda function
@@ -94,6 +95,13 @@ default value `test-user` is used.
 3. Send the list as `input` to `client.responses.create`.
 4. Store both the user message and the AI reply in the table.
 
+Because only the last 6 messages (3 exchanges) are sent to the model, the bot
+deliberately forgets details mentioned more than 3 exchanges ago. In
+`screenshots/chat-with-history.png`, the bot answers "what's my name?" correctly
+using earlier history. The final "again what's my name?" is not answered, because
+the name had fallen outside the 6-message window by then. That is the expected
+behavior.
+
 ## Response time measurement (Task 9)
 
 - **OpenAI API time:** measured in Lambda with `time.perf_counter()` around `client.responses.create` and returned as `openai_response_time_ms`.
@@ -111,11 +119,11 @@ default value `test-user` is used.
 **Curl:**
 
 ```bash
-curl -X POST "https://YOUR-FUNCTION-URL.lambda-url.us-east-1.on.aws/" \
+curl -X POST "https://xmj46ny6tiuqesp7ypb2ljiv6e0tdzmu.lambda-url.us-east-1.on.aws/" \
   -H "Content-Type: application/json" \
   -d '{"user_prompt":"Who are you?","user_id":"curl-test"}'
 
-curl -i -X GET "https://YOUR-FUNCTION-URL.lambda-url.us-east-1.on.aws/"   # -> 405
+curl -i -X GET "https://xmj46ny6tiuqesp7ypb2ljiv6e0tdzmu.lambda-url.us-east-1.on.aws/"   # -> 405
 ```
 
 ## Frontend deployment (AWS Amplify)
@@ -126,4 +134,12 @@ curl -i -X GET "https://YOUR-FUNCTION-URL.lambda-url.us-east-1.on.aws/"   # -> 4
 
 ## Screenshots
 
-See the `/screenshots` folder.
+**Lambda test response**
+
+![Lambda test](screenshots/lambda-test.png)
+
+**Chatbot on Amplify with conversation history and response times**
+
+![Chat with history](screenshots/chat-with-history.png)
+
+![Response times](screenshots/response-time.png)
