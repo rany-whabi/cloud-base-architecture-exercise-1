@@ -7,8 +7,8 @@ DynamoDB for conversation history, and a static web interface hosted on AWS Ampl
 
 | | URL |
 |---|---|
-| **Lambda Function URL** | `https://YOUR-FUNCTION-URL.lambda-url.us-east-1.on.aws/` |
-| **Amplify website** | https://YOUR-BRANCH.YOUR-APP-ID.amplifyapp.com |
+| **Lambda Function URL** | `https://xmj46ny6tiuqesp7ypb2ljiv6e0tdzmu.lambda-url.us-east-1.on.aws/` |
+| **Amplify website** | https://main.d2lo5ut71471j1.amplifyapp.com/ |
 
 ## Architecture
 
