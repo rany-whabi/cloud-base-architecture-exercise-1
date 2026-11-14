@@ -1,5 +1,5 @@
 // ⚠️ Replace with your Lambda Function URL (keep the trailing slash as given by AWS)
-const FUNCTION_URL = "https://YOUR-FUNCTION-URL.lambda-url.us-east-1.on.aws/";
+const FUNCTION_URL = "https://xmj46ny6tiuqesp7ypb2ljiv6e0tdzmu.lambda-url.us-east-1.on.aws/";
 
 // ---- user id (conversation key in DynamoDB) ----
 function getUserId() {
