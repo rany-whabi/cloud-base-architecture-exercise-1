@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serverless Chatbot</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head>
+<body>
+  <main class="layout">
+    <section class="chat-panel">
+      <header>
+        <h1>Serverless Chatbot</h1>
+        <button id="new-chat" title="Start a new conversation">New chat</button>
+      </header>
+      <div id="messages" class="messages"></div>
+      <form id="chat-form" class="input-row">
+        <input id="prompt" type="text" placeholder="Type a message..." autocomplete="off" required />
+        <button id="send" type="submit">Send</button>
+      </form>
+    </section>
+
+    <section class="stats-panel">
+      <h2>Response times (ms)</h2>
+      <div class="averages">
+        <div class="stat">
+          <span class="label">Avg total request</span>
+          <span id="avg-total" class="value">–</span>
+        </div>
+        <div class="stat">
+          <span class="label">Avg OpenAI API</span>
+          <span id="avg-openai" class="value">–</span>
+        </div>
+      </div>
+      <canvas id="timing-chart"></canvas>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

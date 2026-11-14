@@ -1,0 +1,37 @@
+Lambda Layer: openai-layer
+==========================
+
+Purpose
+-------
+The Python Lambda runtime includes boto3 but not the `openai` package.
+The layer provides `openai` and its dependencies (httpx, pydantic, pydantic_core, etc.).
+
+How the layer was built
+-----------------------
+Lambda runs on Amazon Linux (x86_64), so the packages were downloaded as Linux
+wheels for Python 3.12. This also works when building on Windows or macOS:
+
+    mkdir python
+    pip install openai -t python \
+        --platform manylinux2014_x86_64 \
+        --only-binary=:all: \
+        --python-version 3.12 \
+        --implementation cp
+    zip -r openai-layer.zip python
+
+The libraries must sit inside a top-level folder named `python/`. Lambda
+extracts layers to /opt and adds /opt/python to the Python path.
+
+How the layer was created and attached
+--------------------------------------
+1. AWS Console -> Lambda -> Layers -> Create layer
+2. Name: openai-layer
+3. Uploaded openai-layer.zip
+4. Compatible architectures: x86_64
+5. Compatible runtimes: Python 3.12
+6. Function open-ai-chatbot -> Code tab -> Layers -> Add a layer
+   -> Custom layers -> openai-layer (version 1)
+
+File
+----
+openai-layer.zip (in this folder) is the exact ZIP that was uploaded.
